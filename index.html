@@ -667,7 +667,7 @@ p, li { text-wrap: pretty; }
         <h1 id="hero-title">Vraj Patel</h1>
         <p class="x-lede">I build fast LLM inference: GPU kernels, paged KV-cache serving, and quantization for GPUs and edge NPUs.</p>
         <p class="x-status">CS at UMass Dartmouth, graduating May 2027. Seeking ML systems, inference and kernel roles. Based in Massachusetts.</p>
-        <p class="x-tag">Everything here is built from scratch — CUDA and Triton kernels, FlashAttention-2 forward and backward, INT8 quantization — and benchmarked against the production baseline it's meant to replace, including where mine loses.</p>
+        <p class="x-tag">I build each piece myself, then measure it against the tool people actually use, like cuBLAS, PyTorch or vLLM. When mine is slower, I say so.</p>
         <div class="btns">
           <a class="btn btn--strong" href="#work">See the work</a>
           <a class="btn" href="https://github.com/VrajPatel105" target="_blank" rel="noopener">GitHub</a>
@@ -677,12 +677,12 @@ p, li { text-wrap: pretty; }
         </div>
       </div>
       <div>
-        <p class="eyebrow x-proof-label">Measured results</p>
+        <p class="eyebrow x-proof-label">A few results</p>
         <div class="x-proof">
-          <div><b>1,030 tok/s</b><small>Paged serving, 32 concurrent requests on GPT-2 small, up from 82 at 1</small></div>
-          <div><b>3.5x</b><small>Hugging Face with KV cache, at 32 concurrent requests</small></div>
-          <div><b>46.4%</b><small>INT8 static memory cut vs bitsandbytes 29.3%</small></div>
-          <div><b>83%</b><small>Of memory bandwidth, CUDA decode attention at 8K tokens</small></div>
+          <div><b>83%</b><small>Of my laptop GPU's memory bandwidth. My CUDA decode attention kernel, as fast as PyTorch's at 8K tokens.</small></div>
+          <div><b>1,030 tok/s</b><small>From my paged inference engine serving 32 requests at once, up from 82 tok/s with one.</small></div>
+          <div><b>3.5x</b><small>Faster than Hugging Face (with KV cache) at 32 requests at once, same engine.</small></div>
+          <div><b>46.4%</b><small>Less model memory with my INT8 quantization. bitsandbytes saves 29.3%.</small></div>
         </div>
       </div>
     </div>
@@ -960,6 +960,11 @@ p, li { text-wrap: pretty; }
           <p class="timeline__when">2025</p>
           <div class="timeline__what"><strong>Blue Tech externship, 2025</strong></div>
           <div class="btns timeline__side"><span class="chip chip--solid">1st place, 2025 cohort</span><a class="btn" href="https://lnkd.in/p/gUFm4vCX" target="_blank" rel="noopener">LinkedIn post <span aria-hidden="true">↗</span><span class="vh"> about Blue Tech externship, 2025 (opens in a new tab)</span></a></div>
+        </li>
+        <li>
+          <p class="timeline__when">Sep 2024–present</p>
+          <div class="timeline__what"><strong>IT Service Assistant, UMass Dartmouth</strong><p>Assisting university staff, faculty and students with IT issues.</p></div>
+          <div class="timeline__side" aria-hidden="true"></div>
         </li>
       </ol>
     </div>
