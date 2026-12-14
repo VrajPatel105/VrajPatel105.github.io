@@ -667,7 +667,7 @@ p, li { text-wrap: pretty; }
         <h1 id="hero-title">Vraj Patel</h1>
         <p class="x-lede">I build fast LLM inference: GPU kernels, paged KV-cache serving, and quantization for GPUs and edge NPUs.</p>
         <p class="x-status">CS at UMass Dartmouth, graduating May 2027. Seeking ML systems, inference and kernel roles. Based in Massachusetts.</p>
-        <p class="x-tag">Everything here is built from scratch — CUDA and Triton kernels, FlashAttention-2 forward and backward, INT8 quantization — and benchmarked against the production baseline it's meant to replace, including where mine loses.</p>
+        <p class="x-tag">I build each piece myself, then measure it against the tool people actually use, like cuBLAS, PyTorch or vLLM. When mine is slower, I say so.</p>
         <div class="btns">
           <a class="btn btn--strong" href="#work">See the work</a>
           <a class="btn" href="https://github.com/VrajPatel105" target="_blank" rel="noopener">GitHub</a>
@@ -677,12 +677,12 @@ p, li { text-wrap: pretty; }
         </div>
       </div>
       <div>
-        <p class="eyebrow x-proof-label">Measured results</p>
+        <p class="eyebrow x-proof-label">A few results</p>
         <div class="x-proof">
-          <div><b>1,030 tok/s</b><small>Paged serving, 32 concurrent requests on GPT-2 small, up from 82 at 1</small></div>
-          <div><b>3.5x</b><small>Hugging Face with KV cache, at 32 concurrent requests</small></div>
-          <div><b>46.4%</b><small>INT8 static memory cut vs bitsandbytes 29.3%</small></div>
-          <div><b>60.3%</b><small>Of FP32 peak, Triton matmul at N=2048</small></div>
+          <div><b>83%</b><small>Of my laptop GPU's memory bandwidth. My CUDA decode attention kernel, as fast as PyTorch's at 8K tokens.</small></div>
+          <div><b>1,030 tok/s</b><small>From my paged inference engine serving 32 requests at once, up from 82 tok/s with one.</small></div>
+          <div><b>3.5x</b><small>Faster than Hugging Face (with KV cache) at 32 requests at once, same engine.</small></div>
+          <div><b>46.4%</b><small>Less model memory with my INT8 quantization. bitsandbytes saves 29.3%.</small></div>
         </div>
       </div>
     </div>
@@ -780,7 +780,7 @@ p, li { text-wrap: pretty; }
         <div class="x-prose">
           <p>I'm Vraj. I study computer science at UMass Dartmouth and finish in May 2027.</p>
           <p>I wanted to learn how LLMs work, and that got me into inference and then kernel work. I don't move on from a topic until I understand it fully, so I go deep on every one.</p>
-          <p>The latest one was matrix multiplication in CUDA: seven kernels, the best at 75.9% of cuBLAS on my laptop's RTX 5080.</p>
+          <p>The latest one was decode attention in CUDA: splitting each head's cached keys and values across thread blocks took it to 83% of my laptop GPU's memory bandwidth, on par with PyTorch SDPA at 8K tokens.</p>
           <p>Right now I'm also on a senior capstone with General Dynamics Mission Systems. Away from the keyboard, I play tennis.</p>
         </div>
         <ul class="x-facts" aria-label="Quick facts">
@@ -789,11 +789,11 @@ p, li { text-wrap: pretty; }
           <li>Seeking ML systems, inference and kernel roles</li>
         </ul>
         <div class="card x-now">
-          <p class="eyebrow">Now · Nov 2026</p>
+          <p class="eyebrow">Now · Dec 2026</p>
           <ul>
-            <li><b>Capstone</b><span>GDMS senior capstone: hybrid transformer + state space models vs an EKF.</span></li>
-            <li><b>Open source</b><span>vLLM PR #61901 in review.</span></li>
-            <li><b>Coming up</b><span>A CUDA C++ paged decode-attention kernel.</span></li>
+            <li><b>Building</b><span>A W4A16 kernel (4-bit weights, 16-bit activations) on tensor cores, starting from FP16 mma.sync.</span></li>
+            <li><b>Just shipped</b><span>blackwell-decode-attention, decode attention at 83% of memory bandwidth.</span></li>
+            <li><b>Next (Jan 2027)</b><span>A serving study on vLLM/SGLang with a real-time latency target.</span></li>
           </ul>
         </div>
       </div>
@@ -807,9 +807,24 @@ p, li { text-wrap: pretty; }
     <header class="head">
       <p class="eyebrow">Projects, newest focus first</p>
       <h2 class="head__title" id="work-title">02 · Work</h2>
-      <p class="head__sub">Six projects, each built from scratch and measured. Open any card for the full write-up, tables and links.</p>
+      <p class="head__sub">Seven projects, each built from scratch and measured. Open any card for the full write-up, tables and links.</p>
     </header>
     <div class="x-work">
+      <article style="--c:#A9744F">
+        <h3><i></i>Blackwell decode attention</h3>
+        <p class="x-slugline">blackwell-decode-attention · Dec 2026 · CUDA</p>
+        <p class="x-sum">Decode attention written from scratch in CUDA C++: one new token attending over all cached keys and values. Three kernels: one block per head; K/V split across 32 blocks with a softmax merge; and an INT8 version that reads a paged K/V cache through a block table. Each is checked against PyTorch before it is timed.</p>
+        <ul class="x-metrics">
+          <li><span>Split K/V, 8K tokens, RTX 5080 Laptop</span><b>0.208 ms · 83% of memory bandwidth</b></li>
+          <li><span>vs one block per head</span><b>2.2x faster</b></li>
+          <li><span>vs PyTorch SDPA at 8K tokens</span><b>on par (0.208 ms each)</b></li>
+          <li><span>Honest result: the INT8 paged version is correct but slower than fp16</span><b>2.8x the instructions</b></li>
+        </ul>
+        <div class="btns">
+          <button class="btn" type="button" data-open="11">Read more<span class="vh"> about Blackwell decode attention</span></button>
+          <a class="btn" href="https://github.com/VrajPatel105/blackwell-decode-attention" target="_blank" rel="noopener">Repo<span class="vh">: blackwell-decode-attention</span></a>
+        </div>
+      </article>
       <article style="--c:#C3876A">
         <h3><i></i>Paged inference engine</h3>
         <p class="x-slugline">paged-inference-engine · Aug 2026 · Python, Triton</p>
@@ -945,6 +960,11 @@ p, li { text-wrap: pretty; }
           <p class="timeline__when">2025</p>
           <div class="timeline__what"><strong>Blue Tech externship, 2025</strong></div>
           <div class="btns timeline__side"><span class="chip chip--solid">1st place, 2025 cohort</span><a class="btn" href="https://lnkd.in/p/gUFm4vCX" target="_blank" rel="noopener">LinkedIn post <span aria-hidden="true">↗</span><span class="vh"> about Blue Tech externship, 2025 (opens in a new tab)</span></a></div>
+        </li>
+        <li>
+          <p class="timeline__when">Sep 2024–present</p>
+          <div class="timeline__what"><strong>IT Service Assistant, UMass Dartmouth</strong><p>Assisting university staff, faculty and students with IT issues.</p></div>
+          <div class="timeline__side" aria-hidden="true"></div>
         </li>
       </ol>
     </div>
@@ -1363,6 +1383,27 @@ const GALLERY = [
       head: "Fused-attention toggle + GPT-2 benchmark: 1.43x faster",
       text: ["A CobraML2 pull request adding a fused-attention toggle and a GPT-2 XL benchmark: fused attention generates 1.43x faster than naive attention, with identical tokens. Open, in review."],
       tables: [], links: [["CobraML2 PR #39", "https://github.com/govindansriram/CobraML2/pull/39"]] },
+    { id: 11, name: "Blackwell decode attention", short: "Decode attn", slug: "blackwell-decode-attention", c: "#A9744F", len: 20, p: 130, when: "Dec 2026", status: "ok",
+      head: "Split K/V: 83% of memory bandwidth at 8K tokens, on par with PyTorch SDPA",
+      text: [
+        "Decode attention written from scratch in CUDA C++: one new query token attending over all the cached keys and values (K/V). 32 heads, head size 128, on an RTX 5080 Laptop GPU.",
+        "Three kernels: one thread block per head; K/V of each head split across 32 thread blocks, with the partial softmax results merged at the end; and an INT8 version that reads K/V stored in scattered 64-token blocks through a block table, the layout from my paged inference engine. All three match PyTorch at 1, 100, 1024, 4097 and 8192 tokens before they are timed.",
+        "Splitting is about 2.2x faster than one block per head at 4097 and 8192 tokens, but slower at 100 tokens or fewer. I tried 1 to 64 splits; 32 was best for long sequences.",
+        "Honest result: the INT8 paged kernel is correct but slower than the fp16 split kernel, even though it reads about half as many bytes. Profiling shows about 2.8x as many instructions and about as many memory requests. I am still working on the fix."
+      ],
+      tables: [
+        { title: "Time, ms (median of 5)", cols: ["Cached tokens", "One block per head (fp16)", "Split K/V (fp16)", "Paged (INT8)"], rows: [
+          ["1024", "0.069", "0.045", "0.061"],
+          ["4097", "0.265", "0.119", "0.172"],
+          ["8192", "0.467", "0.208", "0.344"]
+        ] },
+        { title: "% of memory bandwidth (~780 GB/s, measured copy)", cols: ["Cached tokens", "One block per head (fp16)", "Split K/V (fp16)", "Paged (INT8)"], rows: [
+          ["1024", "31%", "48%", "18%"],
+          ["4097", "33%", "73%", "25%"],
+          ["8192", "37%", "83%", "25%"]
+        ] }
+      ],
+      links: [["Repo", GH + "blackwell-decode-attention"]] },
     { id: 9, name: "About Vraj", short: "About Vraj", goto: "about", c: "#5f5d58", len: 10, p: 70 },
     { id: 10, name: "Experience", short: "Experience", goto: "experience", c: "#a08a6c", len: 14, p: 100 }
   ];
@@ -1394,11 +1435,11 @@ const GALLERY = [
   const S = { it: 0, slots: [null, null, null, null], queue: [], segs: [], tok: [], nextArr: 3, ptr: 0, kv: 0, tokNow: 0,
     gb: null, gbs: [], gptr: 0, pad: 0, slotIters: 0, doneC: 0, doneS: 0 };
   let MODE = "cont";
-  const ORDER = [10, 5, 6, 7, 2, 1, 8, 9, 4, 3];
+  const ORDER = [10, 5, 6, 11, 7, 2, 1, 8, 9, 4, 3];
   const jlen = (r) => Math.max(5, r.len + Math.floor(rnd() * 7) - 3);
   const blocks = (seg) => Math.ceil((seg.r.p + seg.gen) / BLK);
   const reserved = () => S.slots.reduce((s, g) => s + (g ? Math.ceil((g.r.p + g.len) / BLK) : 0), 0);
-  [2, 9, 1, 3, 4].forEach((id) => S.queue.push({ r: BY[id], arr: 0, len: jlen(BY[id]) }));
+  [11, 2, 9, 1, 3, 4].forEach((id) => S.queue.push({ r: BY[id], arr: 0, len: jlen(BY[id]) }));
 
   function step() {
     const it = S.it;
