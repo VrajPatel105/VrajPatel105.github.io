@@ -484,10 +484,10 @@ p, li { text-wrap: pretty; }
 
 /* ---------- 11. Experience timeline ---------- */
 .timeline { list-style: none; }
-.timeline li { display: grid; grid-template-columns: 184px minmax(0, 1fr) auto; gap: var(--s-1) var(--s-3); align-items: baseline; padding-block: var(--s-3); }
+.timeline li { display: grid; grid-template-columns: 184px minmax(0, 1fr) auto; gap: var(--s-1) var(--s-3); align-items: center; padding-block: var(--s-3); }
 .timeline li + li { border-top: 1px solid var(--line); }
 .timeline li:first-child { padding-top: 0; }
-.timeline li:last-child { padding-bottom: 0; }
+.timeline li:last-child { border-bottom: 1px solid var(--line); }
 .timeline__when { display: flex; align-items: baseline; gap: var(--s-1); font: 400 var(--fs-12)/1.6 var(--font-mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .timeline__when::before { content: ""; flex: none; width: 8px; height: 8px; border: 1.5px solid var(--line-strong); border-radius: 50%; transform: translateY(-1px); }
 .timeline li.is-current .timeline__when { color: var(--ink); }
@@ -601,10 +601,11 @@ p, li { text-wrap: pretty; }
   .x-about { grid-template-columns: 224px minmax(0, 1fr); gap: var(--s-4); }
 }
 @media (max-width: 860px) {
+  .timeline li { grid-template-columns: minmax(0, 1fr); }
+  .timeline__side { justify-content: flex-start; }
 }
 @media (max-width: 767px) {
   .x-work, .grid-2 { grid-template-columns: minmax(0, 1fr); }
-  .timeline li { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .x-about { grid-template-columns: minmax(0, 1fr); }
@@ -964,7 +965,6 @@ p, li { text-wrap: pretty; }
         <li>
           <p class="timeline__when">Sep 2024–present</p>
           <div class="timeline__what"><strong>IT Service Assistant, UMass Dartmouth</strong><p>Assisting university staff, faculty and students with IT issues.</p></div>
-          <div class="timeline__side" aria-hidden="true"></div>
         </li>
       </ol>
     </div>
