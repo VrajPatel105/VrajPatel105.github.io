@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vraj Patel">
 <meta property="og:title" content="Vraj Patel — ML Systems &amp; GPU Inference">
-<meta property="og:description" content="GPU kernels, paged KV-cache serving and INT8 quantization, built from scratch and benchmarked against the production baseline. 1,030 tok/s paged serving at 32 concurrent requests.">
+<meta property="og:description" content="GPU kernels, paged KV-cache serving and INT8 quantization, built from scratch and benchmarked against the production baseline. A paged inference engine at 3.5x Hugging Face's KV-cache throughput at 32 concurrent requests.">
 <meta property="og:url" content="https://vrajpatel105.github.io/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
@@ -681,8 +681,7 @@ p, li { text-wrap: pretty; }
         <p class="eyebrow x-proof-label">A few results</p>
         <div class="x-proof">
           <div><b>83%</b><small>Of my laptop GPU's memory bandwidth. My CUDA decode attention kernel, as fast as PyTorch's at 8K tokens.</small></div>
-          <div><b>1,030 tok/s</b><small>From my paged inference engine serving 32 requests at once, up from 82 tok/s with one.</small></div>
-          <div><b>3.5x</b><small>Faster than Hugging Face (with KV cache) at 32 requests at once, same engine.</small></div>
+          <div><b>3.5x</b><small>Hugging Face's KV-cache throughput, from my paged inference engine at 32 concurrent requests on GPT-2 small.</small></div>
           <div><b>46.4%</b><small>Less model memory with my INT8 quantization. bitsandbytes saves 29.3%.</small></div>
         </div>
       </div>
@@ -831,8 +830,7 @@ p, li { text-wrap: pretty; }
         <p class="x-slugline">paged-inference-engine · Aug 2026 · Python, Triton</p>
         <p class="x-sum">A mini vLLM-style server built without referencing vLLM source: block-based paged KV cache, continuous batching scheduler, a FlashAttention-2 Triton kernel that reads and writes through a block table, and INT8 KV cache quantization. Serves GPT-2 small, checked against Hugging Face with a parity harness.</p>
         <ul class="x-metrics">
-          <li><span>Throughput, 1 → 32 concurrent requests (GPT-2 small)</span><b>82 → 1,030 tok/s</b></li>
-          <li><span>vs Hugging Face with KV cache, 32 requests</span><b>3.5x</b></li>
+          <li><span>vs Hugging Face with KV cache, 32 requests (GPT-2 small)</span><b>3.5x</b></li>
           <li><span>Prefill vs Hugging Face, log-prob</span><b>within ~0.005</b></li>
           <li><span>Honest result: vLLM 0.21.0 is faster, at 32 requests</span><b>~23x</b></li>
         </ul>
@@ -1304,7 +1302,7 @@ const GALLERY = [
       ] }],
       links: [["Repo", GH + "cpp-gpu-inference"], ["Write-up: Building a GPU inference stack from scratch", "https://vrajpatel105.github.io/gpu-inference/"]] },
     { id: 2, name: "Paged inference engine", short: "Paged engine", slug: "paged-inference-engine", c: "#C3876A", len: 30, p: 220, when: "Aug 2026", status: "ok",
-      head: "82 → 1,030 tok/s from 1 to 32 concurrent requests; 3.5x HF with KV cache",
+      head: "Paged KV cache, continuous batching, own Triton FA-2 kernel; 3.5x HF with KV cache at 32 requests, still ~23x behind vLLM",
       text: [
         "A mini vLLM-style server, built without referencing vLLM source, serving GPT-2 small.",
         "Block-based paged KV cache, a continuous batching scheduler (the one this page imitates), a FlashAttention-2 Triton kernel rewritten to read and write through a block table, and INT8 KV cache quantization. A GPT-2 parity harness against Hugging Face caught two kernel bugs.",
@@ -1319,7 +1317,7 @@ const GALLERY = [
           ["32", "1,030", "295", "251", "23,247"]
         ] },
         { title: "Metrics", cols: ["Metric", "Result", "Note"], rows: [
-          ["Paged throughput, 1 → 32 requests", "82 → 1,030 tok/s", "GPT-2 small, 64 new tokens each"],
+          ["Paged throughput, 32 requests", "1,030 tok/s", "GPT-2 small, fp32 weights, 64 new tokens each"],
           ["vs HF with KV cache, 32 requests", "3.5x", "Matches it at 4 requests"],
           ["vLLM 0.21.0 vs mine", "~12x / ~23x faster", "At 1 / 32 requests"],
           ["Prefill vs HF, log-prob", "within ~0.005", "Prompt lengths 1–21, fp32 weights"]
