@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Vraj Patel">
 <meta property="og:title" content="Building a paged inference engine from scratch, and measuring it honestly">
-<meta property="og:description" content="Paged KV cache, continuous batching and a paged FlashAttention-2 Triton kernel, built without vLLM's source. 82 → 1,030 tok/s from 1 to 32 concurrent requests on GPT-2 small; 3.5x Hugging Face with a KV cache; vLLM is still 12–23x faster.">
+<meta property="og:description" content="Paged KV cache, continuous batching and a paged FlashAttention-2 Triton kernel, built without vLLM's source. 3.5x Hugging Face's KV-cache throughput at 32 concurrent requests on GPT-2 small; vLLM is still 12–23x faster.">
 <meta property="og:url" content="https://vrajpatel105.github.io/paged-inference/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1b1b'/%3E%3Ctext x='32' y='41' font-family='Inter,Helvetica,Arial,sans-serif' font-size='26' font-weight='700' letter-spacing='-1' text-anchor='middle' fill='%23f6f5f1'%3EVP%3C/text%3E%3C/svg%3E">
@@ -43,8 +43,7 @@
     <p class="post-update"><b>Updated Oct 2026.</b> The first version of this post benchmarked a small model I trained myself, where the paged engine lost to a naive loop at every concurrency level. That sweep ran before I found two kernel bugs, so I have withdrawn it. Everything below uses GPT-2 small after the fixes. The old numbers are at the end, clearly marked.</p>
     <p class="eyebrow x-proof-label">Key numbers · RTX 5080 Laptop</p>
     <div class="x-proof x-proof--4">
-      <div><b>82 → 1,030</b><small>tok/s, 1 → 32 concurrent requests, GPT-2 small</small></div>
-      <div><b>3.5x</b><small>Hugging Face with a KV cache, at 32 requests</small></div>
+      <div><b>3.5x</b><small>vs Hugging Face with KV cache, 32 concurrent requests, GPT-2 small</small></div>
       <div><b>~23x</b><small>vLLM 0.21.0's lead over mine at 32 requests</small></div>
       <div><b>~0.005</b><small>Prefill log-prob gap vs Hugging Face, after the fixes</small></div>
     </div>
